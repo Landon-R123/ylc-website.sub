@@ -1,18 +1,20 @@
 :root {
-  --wish-blue: #0057B8;
+  --wish-blue: #0057b8;
   --ink: #19324b;
   --pale-blue: #eef6fc;
   --white: #ffffff;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
-  margin: 0;
   min-height: 100vh;
-  padding: 24px;
+  margin: 0;
+  padding: clamp(12px, 4vw, 24px);
   display: grid;
-  place-items: center;
+  place-items: start center;
   background: var(--pale-blue);
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
@@ -20,7 +22,8 @@ body {
 
 .card {
   width: min(100%, 620px);
-  padding: clamp(28px, 7vw, 56px);
+  min-width: 0;
+  padding: clamp(20px, 6vw, 56px);
   text-align: center;
   background: var(--white);
   border-top: 8px solid var(--wish-blue);
@@ -29,44 +32,95 @@ body {
 }
 
 .eyebrow {
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   color: var(--wish-blue);
-  font-size: 0.78rem;
+  font-size: clamp(0.68rem, 2.6vw, 0.78rem);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: clamp(0.04em, 0.4vw, 0.1em);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.logo-placeholder {
-  width: min(100%, 280px);
-  min-height: 74px;
+.logo {
+  display: block;
+  width: min(100%, 28rem);
+  height: auto;
   margin: 0 auto 24px;
-  padding: 18px;
-  display: grid;
-  place-items: center;
-  border: 2px dashed #9bbddd;
-  border-radius: 12px;
-  color: #52708c;
-  font-size: 0.9rem;
 }
-
-.button {
-  display: inline-block;
-  padding: 14px 24px;
-  border-radius: 999px;
-  background: var(--wish-blue);
-  color: var(--white);
-  font-weight: 700;
-  text-decoration: none;
-}
-
 
 h1 {
-  margin: 0 auto 16px;
   max-width: 480px;
+  margin: 0 auto 16px;
   color: var(--wish-blue);
   font-size: clamp(2rem, 7vw, 3.4rem);
   line-height: 1.05;
 }
-.end{
-    color: #0057B8;
+
+h2 {
+  margin: 28px 0 12px;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 4.8vw, 1.65rem);
+  line-height: 1.2;
+}
+
+.card p {
+  line-height: 1.65;
+}
+
+.card p:not(.eyebrow):not(.end) {
+  text-align: left;
+}
+
+.button {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px auto 28px;
+  padding: 14px clamp(16px, 4vw, 24px);
+  border-radius: 999px;
+  background: var(--wish-blue);
+  color: var(--white);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+hr {
+  width: 55%;
+  margin: 28px auto;
+  border: 0;
+  border-top: 1px solid #cbdceb;
+}
+
+.end {
+  margin: 0;
+  color: var(--wish-blue);
+  font-size: clamp(0.98rem, 3.8vw, 1.1rem);
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 22px 18px;
+    border-top-width: 6px;
+    border-radius: 16px;
+  }
+
+  .eyebrow {
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    margin-top: 24px;
+  }
+
+  .button {
+    width: 100%;
+  }
 }
